@@ -35,7 +35,7 @@ _Slide.pdf (+ .pptx)               Slide thuyết trình (≤ 12 trang)
 (*) **Về dung lượng nộp bài.** Hướng dẫn yêu cầu dữ liệu trên 50 MB phải nộp bằng đường dẫn Google Drive. Dữ liệu thô (45,6 MB) cộng toàn bộ dữ liệu đã xử lý (10,8 MB) vượt 50 MB, nên tệp `Nhom13
 13
 
-_TieuLuan.zip` **không chứa** `data/processed/giao_dich_sach.parquet` (8 MB) và bản đệm `data/raw/_cache_online_retail_II.parquet`. Cả hai được sinh lại tất định từ tệp thô khi chạy notebook 01 → 02 (khoảng 1 phút). Nếu giảng viên cần đủ các tệp này, nhóm tự tải lên Google Drive và bổ sung đường dẫn tại đây: `[đường dẫn Google Drive – nhóm tự điền]`.
+_TieuLuan.zip` **không chứa** `data/processed/giao_dich_sach.parquet` (8 MB) và bản đệm `data/raw/_cache_online_retail_II.parquet`. Cả hai được sinh lại tất định từ tệp thô khi chạy notebook 01 → 02 (khoảng 1 phút). Nếu giảng viên cần đủ các tệp này, nhóm tự tải lên Google Drive và bổ sung đường dẫn tại đây: `[https://drive.google.com/file/d/1c2BVKAvM81xTu7Q4DpIqI8GQu88dnxOA/view?usp=sharing]`.
 
 Kiểm tra toàn vẹn tệp thô: SHA-256 của `online_retail_II_2026-12-10.xlsx` = `bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980` (notebook 01 in lại giá trị này).
 
