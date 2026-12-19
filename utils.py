@@ -4,9 +4,9 @@ utils.py – Các hàm dùng chung cho tiểu luận Nhóm [13]
 Học phần: Cấu trúc và Cơ sở dữ liệu – GV: TS. Võ Văn Hải
 
   - [Tô Phúc Thịnh]: kiem_tra_robots, goi_api_json, thu_thap_ngay_le, chuan_hoa_ngay_le
-  - [Đỗ Trịnh Thy Giang]: doc_online_retail, bao_cao_chat_luong, ghi_nhat_ky, bam_ma,
+  - [Lê Nguyễn Thái Dương]: doc_online_retail, bao_cao_chat_luong, ghi_nhat_ky, bam_ma,
                     phan_loai_giao_dich, them_bien_ngay_le, luu_hinh
-  - [Lê Nguyễn Thái Dương]: tao_dac_trung_khach_hang, tao_nhan_tuong_lai, tao_bang_snapshot,
+  - [Đỗ Trịnh Thy Giang]: tao_dac_trung_khach_hang, tao_nhan_tuong_lai, tao_bang_snapshot,
                     danh_gia_phan_lop, bang_nguong
 
 Mọi hàm chỉ dùng thông tin được truyền vào; không hàm nào tự sinh dữ liệu giả.
@@ -179,7 +179,7 @@ def chuan_hoa_ngay_le(bang_le: pd.DataFrame) -> pd.DataFrame:
 
 
 # =====================================================================================
-# [Đỗ Trịnh Thy Giang] – Đọc, làm sạch, biến đổi
+# [Lê Nguyễn Thái Dương] – Đọc, làm sạch, biến đổi
 # =====================================================================================
 def doc_online_retail(duong_dan_xlsx: str | Path, duong_dan_cache: str | Path | None = None) -> pd.DataFrame:
     """Đọc cả hai sheet của Online Retail II (.xlsx) và ghép thành một DataFrame.
@@ -188,7 +188,7 @@ def doc_online_retail(duong_dan_xlsx: str | Path, duong_dan_cache: str | Path | 
     Nếu có ``duong_dan_cache`` (.parquet) và tệp tồn tại thì đọc cache cho nhanh; nếu chưa có
     thì đọc Excel rồi ghi cache.
 
-    Tác giả: [Đỗ Trịnh Thy Giang]
+    Tác giả: [Lê Nguyễn Thái Dương]
     """
     if duong_dan_cache is not None and Path(duong_dan_cache).exists():
         return pd.read_parquet(duong_dan_cache)
@@ -209,7 +209,7 @@ def doc_online_retail(duong_dan_xlsx: str | Path, duong_dan_cache: str | Path | 
 def bao_cao_chat_luong(df: pd.DataFrame) -> pd.DataFrame:
     """Tạo báo cáo chất lượng dữ liệu: kiểu dữ liệu, số/tỷ lệ thiếu, số giá trị khác nhau mỗi cột.
 
-    Tác giả: [Đỗ Trịnh Thy Giang]
+    Tác giả: [Lê Nguyễn Thái Dương]
     """
     return pd.DataFrame({
         "kieu_du_lieu": df.dtypes.astype(str),
@@ -222,7 +222,7 @@ def bao_cao_chat_luong(df: pd.DataFrame) -> pd.DataFrame:
 def ghi_nhat_ky(nhat_ky: list, buoc: str, thao_tac: str, ly_do: str, truoc: int, sau: int) -> list:
     """Thêm một dòng vào nhật ký làm sạch (Bảng 3.1): bước, thao tác, lý do, số dòng trước/sau.
 
-    Tác giả: [Đỗ Trịnh Thy Giang]
+    Tác giả: [Lê Nguyễn Thái Dương]
     """
     nhat_ky.append({"Bước": buoc, "Thao tác": thao_tac, "Lý do": ly_do,
                     "Số dòng trước": int(truoc), "Số dòng sau": int(sau)})
@@ -236,7 +236,7 @@ def bam_ma(series: pd.Series, muoi: str | None = None, do_dai: int = 16) -> pd.S
     <NA>. Lưu ý: mã gốc chỉ có 5 chữ số nên đây là bút danh hóa (pseudonymisation), không phải
     ẩn danh tuyệt đối.
 
-    Tác giả: [Đỗ Trịnh Thy Giang]
+    Tác giả: [Lê Nguyễn Thái Dương]
     """
     muoi = muoi if muoi is not None else os.getenv("HASH_SALT", "CTCSDL-NhomXX")
 
@@ -256,7 +256,7 @@ def phan_loai_giao_dich(df: pd.DataFrame) -> pd.DataFrame:
     - ``loai_giao_dich``: huy | dieu_chinh_no_xau (Invoice "A") | dieu_chinh_kho (số lượng âm,
       không phải hóa đơn hủy) | gia_khong (giá = 0) | ban.
 
-    Tác giả: [Đỗ Trịnh Thy Giang]
+    Tác giả: [Lê Nguyễn Thái Dương]
     """
     out = df.copy()
     inv = out["Invoice"].astype(str)
@@ -282,7 +282,7 @@ def them_bien_ngay_le(df: pd.DataFrame, ngay_le: pd.DataFrame, cot_ngay: str = "
     England kế tiếp, 0 nếu đúng ngày lễ) và ``truoc_le_7n`` (1 nếu cách ngày lễ kế tiếp 1–7 ngày).
     Ghép kiểu many-to-one, có kiểm tra ``validate``.
 
-    Tác giả: [Đỗ Trịnh Thy Giang]
+    Tác giả: [Lê Nguyễn Thái Dương]
     """
     le_eng = ngay_le.loc[ngay_le["ap_dung_england"], ["ngay", "ten_le"]].sort_values("ngay")
     out = df.merge(le_eng.rename(columns={"ngay": cot_ngay}), on=cot_ngay, how="left", validate="many_to_one")
@@ -301,7 +301,7 @@ def them_bien_ngay_le(df: pd.DataFrame, ngay_le: pd.DataFrame, cot_ngay: str = "
 def luu_hinh(fig, ten_tep: str, thu_muc: str | Path = "outputs/figures", dpi: int = 200) -> Path:
     """Lưu một hình Matplotlib ra PNG (bbox chặt) và trả về đường dẫn.
 
-    Tác giả: [Đỗ Trịnh Thy Giang]
+    Tác giả: [Lê Nguyễn Thái Dương]
     """
     thu_muc = Path(thu_muc)
     thu_muc.mkdir(parents=True, exist_ok=True)
@@ -311,7 +311,7 @@ def luu_hinh(fig, ten_tep: str, thu_muc: str | Path = "outputs/figures", dpi: in
 
 
 # =====================================================================================
-# [Lê Nguyễn Thái Dương] – Đặc trưng, nhãn và đánh giá mô hình
+# [Đỗ Trịnh Thy Giang] – Đặc trưng, nhãn và đánh giá mô hình
 # =====================================================================================
 def tao_dac_trung_khach_hang(gd: pd.DataFrame, moc: str | pd.Timestamp, so_thang: int = 9) -> pd.DataFrame:
     """Tạo đặc trưng cấp khách hàng CHỈ từ giao dịch trước mốc cắt (chống rò rỉ dữ liệu).
@@ -321,7 +321,7 @@ def tao_dac_trung_khach_hang(gd: pd.DataFrame, moc: str | pd.Timestamp, so_thang
     StockCode, truoc_le_7n, nhom_quoc_gia. Cửa sổ quan sát: [moc − so_thang tháng, moc).
     Tập khách: có ít nhất một hóa đơn mua trong cửa sổ.
 
-    Tác giả: [Lê Nguyễn Thái Dương]
+    Tác giả: [Đỗ Trịnh Thy Giang]
     """
     moc = pd.Timestamp(moc)
     dau = moc - pd.DateOffset(months=so_thang)
@@ -373,7 +373,7 @@ def tao_nhan_tuong_lai(gd: pd.DataFrame, moc: str | pd.Timestamp, so_ngay: int =
     ``co_huy_tuong_lai`` = 1 nếu khách có ít nhất một hóa đơn hủy chứa hàng hóa trong cửa sổ;
     ``gia_tri_huy_tuong_lai`` = tổng giá trị tuyệt đối (GBP) của các dòng hủy đó.
 
-    Tác giả: [Lê Nguyễn Thái Dương]
+    Tác giả: [Đỗ Trịnh Thy Giang]
     """
     moc = pd.Timestamp(moc)
     cuoi = moc + pd.Timedelta(days=so_ngay)
@@ -388,7 +388,7 @@ def tao_bang_snapshot(gd: pd.DataFrame, cac_moc: list, so_thang: int = 9, so_nga
 
     Khách không có hủy trong cửa sổ tương lai nhận nhãn 0 và giá trị hủy 0.
 
-    Tác giả: [Lê Nguyễn Thái Dương]
+    Tác giả: [Đỗ Trịnh Thy Giang]
     """
     phan = []
     for moc in cac_moc:
@@ -407,7 +407,7 @@ def danh_gia_phan_lop(y_true, xac_suat, nguong: float = 0.5, ten: str = "") -> d
     PR-AUC (average precision) và ROC-AUC đo khả năng xếp hạng; Precision/Recall/F1 tính tại
     ``nguong``; kèm tỷ lệ khách bị cảnh báo.
 
-    Tác giả: [Lê Nguyễn Thái Dương]
+    Tác giả: [Đỗ Trịnh Thy Giang]
     """
     from sklearn.metrics import (average_precision_score, f1_score, precision_score,
                                  recall_score, roc_auc_score)
@@ -430,7 +430,7 @@ def danh_gia_phan_lop(y_true, xac_suat, nguong: float = 0.5, ten: str = "") -> d
 def bang_nguong(y_true, xac_suat, cac_nguong=None) -> pd.DataFrame:
     """Lập bảng Precision/Recall/F1 và số khách bị cảnh báo theo từng ngưỡng xác suất.
 
-    Tác giả: [Lê Nguyễn Thái Dương]
+    Tác giả: [Đỗ Trịnh Thy Giang]
     """
     cac_nguong = np.round(np.arange(0.05, 0.96, 0.05), 2) if cac_nguong is None else cac_nguong
     dong = []
