@@ -1,0 +1,12 @@
+﻿Chỉ số,Giá trị,Đơn vị
+Số hóa đơn hàng hóa (bán + hủy),46922.0,hóa đơn
+Số hóa đơn hủy,7406.0,hóa đơn
+Tỷ lệ hóa đơn hủy,15.78364093602148,%
+Giá trị bán gộp (hàng hóa),19643861.637,GBP
+Giá trị hủy ghi nhận (hàng hóa),716462.57,GBP
+Giá trị hủy / giá trị bán gộp,3.6472592977875293,%
+Giá trị hủy ghi nhận gồm cả phí/dịch vụ,1462050.61,GBP
+Giá trị hủy (hàng hóa) khi bỏ 2 cặp đặt-hủy > 50.000 GBP/dòng,470809.37,GBP
+Tỷ lệ hủy/bán khi bỏ 2 cặp trên,2.427076559822822,%
+Số khách hàng có mã,5875.0,khách
+Tỷ lệ khách có ít nhất 1 hóa đơn hủy,41.61702127659574,%

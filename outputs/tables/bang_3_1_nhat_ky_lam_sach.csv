@@ -1,0 +1,7 @@
+﻿Bước,Thao tác,Lý do,Số dòng trước,Số dòng sau
+0,"Ghép 2 sheet (2009-2010, 2010-2011)",Đưa về một bảng giao dịch duy nhất,1067371,1067371
+1,Bỏ dòng của sheet 2010-2011 thuộc hóa đơn đã có ở sheet 2009-2010,"1088 hóa đơn (01–09/12/2010) xuất hiện ở cả hai sheet, nội dung trùng khớp",1067371,1044848
+2,Bỏ dòng trùng hoàn toàn 8 cột gốc (giữ dòng đầu),Không có khóa dòng; dòng lặp nguyên văn coi là nhập trùng,1044848,1033036
+3,"Chuẩn hóa kiểu, băm Customer ID (SHA-256), bỏ cột mã gốc",Tránh lỗi kiểu dữ liệu; bảo vệ dữ liệu cá nhân,1033036,1033036
+4,"Ghép lịch ngày lễ (Nager.Date) theo ngày, tạo la_ngay_le, so_ngay_den_le, truoc_le_7n",Bổ sung bối cảnh mùa lễ cho RQ1 và đặc trưng mô hình,1033036,1033036
+5,"Tạo bảng khách hàng × 5 mốc cắt (đặc trưng 9 tháng trước, nhãn 90 ngày sau)",Đơn vị phân tích cho RQ2–RQ3; đầu vào là dòng hàng hóa có mã khách,794183,18330

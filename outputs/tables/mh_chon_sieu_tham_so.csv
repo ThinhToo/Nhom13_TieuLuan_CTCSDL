@@ -1,0 +1,10 @@
+﻿Mô hình,Tham số,PR-AUC kiểm định
+Logistic Regression,{'C': 0.01},0.44402518384905276
+Logistic Regression,{'C': 0.1},0.4453430975982393
+Logistic Regression,{'C': 1.0},0.44387692218152913
+Decision Tree,"{'max_depth': 3, 'min_samples_leaf': 50}",0.34824889048583874
+Decision Tree,"{'max_depth': 5, 'min_samples_leaf': 50}",0.3906963076452763
+Decision Tree,"{'max_depth': 8, 'min_samples_leaf': 50}",0.3936291869322144
+Random Forest,"{'max_depth': 6, 'min_samples_leaf': 20}",0.43968231367382826
+Random Forest,"{'max_depth': 10, 'min_samples_leaf': 20}",0.4399659750307803
+Random Forest,"{'max_depth': None, 'min_samples_leaf': 50}",0.4434162301076677

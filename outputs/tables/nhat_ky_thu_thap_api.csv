@@ -1,0 +1,5 @@
+﻿nam,url,trang_thai,so_ban_ghi
+2009.0,https://date.nager.at/api/v3/PublicHolidays/2009/GB,thanh_cong,13.0
+2010.0,https://date.nager.at/api/v3/PublicHolidays/2010/GB,thanh_cong,13.0
+2011.0,https://date.nager.at/api/v3/PublicHolidays/2011/GB,thanh_cong,13.0
+,data\raw\nager_publicholidays_GB_2009-2011_2026-12-19.json,da_luu_ban_tho,

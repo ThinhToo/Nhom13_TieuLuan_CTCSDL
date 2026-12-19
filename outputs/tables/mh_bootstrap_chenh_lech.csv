@@ -1,0 +1,5 @@
+﻿,CI 2.5%,CI 97.5%
+Logistic Regression − Quy tắc: số hóa đơn hủy trước đó,0.0018233008141702119,0.04143627488578777
+Logistic Regression − Logistic chỉ RFM,0.05186446675915107,0.09753380272371857
+Logistic Regression − Decision Tree,0.03167952444956905,0.0816871798778681
+Logistic Regression − Random Forest,-0.012519160843179496,0.013790328939563074

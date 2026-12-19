@@ -1,0 +1,26 @@
+﻿StockCode,so_dong,mo_ta,so_dong_huy
+POST,2086,POSTAGE,228
+DOT,1425,DOTCOM POSTAGE,3
+M,1392,Manual,534
+C2,277,CARRIAGE,7
+D,173,Discount,168
+S,101,SAMPLES,98
+BANK CHARGES,100,Bank Charges,66
+ADJUST,67,Adjustment by john on 26/01/2010 16,31
+AMAZONFEE,36,AMAZON FEE,33
+GIFT_0001_30,29,Dotcomgiftshop Gift Voucher £30.00,0
+GIFT_0001_20,29,Dotcomgiftshop Gift Voucher £20.00,0
+GIFT_0001_10,16,Dotcomgiftshop Gift Voucher £10.00,0
+CRUK,16,CRUK Commission,16
+TEST001,15,This is a test product.,4
+GIFT_0001_50,8,Dotcomgiftshop Gift Voucher £50.00,0
+GIFT_0001_40,7,(không có mô tả),0
+B,6,Adjust bad debt,0
+GIFT_0001_80,4,(không có mô tả),1
+ADJUST2,3,Adjustment by Peter on Jun 25 2010,0
+GIFT_0001_70,3,(không có mô tả),0
+GIFT_0001_90,2,(không có mô tả),0
+TEST002,2,This is a test product.,0
+GIFT_0001_60,2,(không có mô tả),0
+C3,1,(không có mô tả),0
+GIFT,1,(không có mô tả),0
